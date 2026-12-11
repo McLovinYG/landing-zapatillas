@@ -1,0 +1,948 @@
+/* ==========================================================================
+   KINETIQ ZERO-G — HOJA DE ESTILOS PRINCIPAL (MOBILE FIRST)
+   Proyecto: Lanzamiento Cero (Módulo de Lenguajes de Marcas)
+   Metodología: Variables CSS (:root) + Mobile First + CSS Grid y Flexbox
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta de colores con alto contraste (WCAG AA/AAA) */
+  --color-primario: #0b0f19;         /* Obsidiana profundo (fondos oscuros y texto principal) */
+  --color-secundario: #1e293b;       /* Pizarra técnico (superficies secundarias y textos) */
+  --color-texto-suave: #475569;      /* Gris pizarra medio para subtítulos sobre claro */
+  --color-texto-claro: #cbd5e1;      /* Gris hielo para texto sobre fondo oscuro */
+  --color-blanco: #ffffff;
+  --color-superficie: #f8fafc;       /* Fondo claro principal */
+  --color-superficie-alt: #f1f5f9;   /* Fondo para tarjetas e imágenes de catálogo */
+  --color-borde: #e2e8f0;
+  --color-borde-oscuro: rgba(255, 255, 255, 0.14);
+
+  /* Color de acento llamativo para CTAs y elementos clave */
+  --color-acento: #ff4f00;           /* Naranja Voltio (contraste >7:1 con texto oscuro) */
+  --color-acento-hover: #ff6926;
+  --color-acento-texto: #c83700;     /* Naranja profundo para texto sobre fondo blanco (>5.5:1) */
+  --color-acento-suave: #fff1eb;
+
+  /* Tipografías (Google Fonts) */
+  --fuente-titulos: 'Syne', system-ui, -apple-system, sans-serif;
+  --fuente-cuerpo: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Escala de espaciados base */
+  --espacio-xs: 0.5rem;              /* 8px */
+  --espacio-sm: 1rem;                /* 16px */
+  --espacio-md: 1.5rem;              /* 24px */
+  --espacio-lg: 2.5rem;              /* 40px */
+  --espacio-xl: 4rem;                /* 64px */
+  --espacio-2xl: 5.5rem;             /* 88px */
+
+  /* Layout, bordes y sombras */
+  --ancho-maximo: 75rem;             /* 1200px */
+  --relleno-lateral: max(var(--espacio-sm), calc((100% - var(--ancho-maximo)) / 2));
+  --radio-sm: 0.5rem;
+  --radio-md: 1rem;
+  --radio-lg: 1.5rem;
+  --radio-pildora: 9999px;
+  --sombra-suave: 0 10px 30px -12px rgba(11, 15, 25, 0.12);
+  --sombra-destacada: 0 22px 45px -15px rgba(11, 15, 25, 0.22);
+  --transicion: 0.22s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET MODERNO Y GARANTÍA DE CERO SCROLL HORIZONTAL
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-cuerpo);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-primario);
+  background-color: var(--color-superficie);
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+p {
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Foco visible accesible para navegación con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+/* Enlace de salto al contenido principal (accesibilidad) */
+.salto-contenido {
+  position: absolute;
+  top: -100%;
+  left: var(--espacio-sm);
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-acento);
+  color: var(--color-primario);
+  font-weight: 700;
+  border-radius: var(--radio-sm);
+}
+
+.salto-contenido:focus {
+  top: var(--espacio-sm);
+}
+
+/* --------------------------------------------------------------------------
+   3. COMPONENTES REUTILIZABLES (BOTONES Y ENCABEZADOS DE SECCIÓN)
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: var(--radio-pildora);
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transicion), background-color var(--transicion),
+    border-color var(--transicion), box-shadow var(--transicion), color var(--transicion);
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+}
+
+.boton-primario {
+  background-color: var(--color-acento);
+  color: var(--color-primario);
+  box-shadow: 0 10px 24px -8px rgba(255, 79, 0, 0.55);
+}
+
+.boton-primario:hover,
+.boton-primario:focus-visible {
+  background-color: var(--color-acento-hover);
+  box-shadow: 0 14px 28px -8px rgba(255, 79, 0, 0.7);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--color-blanco);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.boton-secundario:hover,
+.boton-secundario:focus-visible {
+  border-color: var(--color-blanco);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.boton-secundario-oscuro {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.boton-secundario-oscuro:hover,
+.boton-secundario-oscuro:focus-visible {
+  background-color: var(--color-secundario);
+}
+
+.encabezado-seccion {
+  grid-column: 1 / -1;
+  max-width: 42rem;
+  margin-bottom: var(--espacio-sm);
+}
+
+.sobretitulo {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-acento-texto);
+  margin-bottom: var(--espacio-xs);
+}
+
+.encabezado-seccion h2 {
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  margin-bottom: 0.75rem;
+}
+
+.subtitulo-seccion {
+  color: var(--color-texto-suave);
+  font-size: 1.02rem;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. CABECERA Y NAVEGACIÓN (FLEXBOX — MOBILE FIRST)
+   -------------------------------------------------------------------------- */
+.cabecera-sitio {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem var(--relleno-lateral);
+  background-color: rgba(11, 15, 25, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-borde-oscuro);
+  color: var(--color-blanco);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.marca-texto {
+  font-family: var(--fuente-titulos);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.navegacion-principal {
+  width: 100%;
+}
+
+.lista-navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.9rem;
+}
+
+.lista-navegacion a {
+  display: inline-block;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-texto-claro);
+  transition: color var(--transicion);
+}
+
+.lista-navegacion a:hover,
+.lista-navegacion a:focus-visible {
+  color: var(--color-blanco);
+}
+
+.lista-navegacion .enlace-cta-nav {
+  padding: 0.45rem 1rem;
+  background-color: var(--color-acento);
+  color: var(--color-primario);
+  border-radius: var(--radio-pildora);
+  font-weight: 700;
+}
+
+.lista-navegacion .enlace-cta-nav:hover,
+.lista-navegacion .enlace-cta-nav:focus-visible {
+  background-color: var(--color-acento-hover);
+  color: var(--color-primario);
+}
+
+/* --------------------------------------------------------------------------
+   5. SECCIÓN HERO (CSS GRID — 1 COLUMNA EN MÓVIL)
+   -------------------------------------------------------------------------- */
+.seccion-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-lg);
+  align-items: center;
+  padding: var(--espacio-lg) var(--relleno-lateral) var(--espacio-xl);
+  background: radial-gradient(circle at 80% 20%, rgba(255, 79, 0, 0.16), transparent 48%),
+    var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.etiqueta-lanzamiento {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  margin-bottom: var(--espacio-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-acento);
+  background-color: rgba(255, 79, 0, 0.12);
+  border: 1px solid rgba(255, 79, 0, 0.35);
+  border-radius: var(--radio-pildora);
+}
+
+.hero-contenido h1 {
+  font-size: clamp(2.1rem, 8vw, 3.85rem);
+  margin-bottom: var(--espacio-sm);
+}
+
+.texto-acento {
+  color: var(--color-acento);
+}
+
+.hero-descripcion {
+  font-size: 1.02rem;
+  color: var(--color-texto-claro);
+  max-width: 36rem;
+  margin-bottom: var(--espacio-md);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: var(--espacio-lg);
+}
+
+.metricas-hero {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-xs) var(--espacio-sm);
+  padding-top: var(--espacio-md);
+  border-top: 1px solid var(--color-borde-oscuro);
+  margin: 0;
+}
+
+.metricas-hero dt {
+  grid-row: 2;
+  font-size: 0.78rem;
+  color: var(--color-texto-claro);
+}
+
+.metricas-hero dd {
+  grid-row: 1;
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-weight: 800;
+  color: var(--color-blanco);
+}
+
+.hero-visual {
+  margin: 0;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--color-borde-oscuro);
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.75);
+}
+
+.hero-visual img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.pie-hero {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--color-texto-claro);
+  border-top: 1px solid var(--color-borde-oscuro);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   6. SECCIÓN VENTAJAS Y TECNOLOGÍA (CSS GRID)
+   -------------------------------------------------------------------------- */
+.seccion-ventajas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+  padding: var(--espacio-xl) var(--relleno-lateral);
+  background-color: var(--color-blanco);
+}
+
+.tarjeta-ventaja {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: var(--espacio-md);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  transition: transform var(--transicion), box-shadow var(--transicion), border-color var(--transicion);
+}
+
+.tarjeta-ventaja:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-suave);
+  border-color: rgba(255, 79, 0, 0.4);
+}
+
+.icono-ventaja {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+}
+
+.tarjeta-ventaja h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0;
+}
+
+.tarjeta-ventaja p {
+  color: var(--color-texto-suave);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. SECCIÓN CATÁLOGO DE MODELOS (CSS GRID + FLEXBOX EN TARJETAS)
+   -------------------------------------------------------------------------- */
+.seccion-modelos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+  padding: var(--espacio-xl) var(--relleno-lateral);
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.tarjeta-modelo {
+  display: flex;
+  flex-direction: column;
+  padding: var(--espacio-md);
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta-modelo:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-destacada);
+}
+
+.tarjeta-destacada {
+  border: 2px solid var(--color-acento);
+  box-shadow: var(--sombra-destacada);
+}
+
+.imagen-modelo {
+  margin: 0 0 var(--espacio-sm);
+  background-color: var(--color-superficie-alt);
+  border-radius: var(--radio-md);
+  overflow: hidden;
+}
+
+.imagen-modelo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.tarjeta-modelo:hover .imagen-modelo img {
+  transform: scale(1.04);
+}
+
+.insignia-modelo {
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-secundario);
+  background-color: var(--color-superficie-alt);
+  border-radius: var(--radio-pildora);
+}
+
+.insignia-popular {
+  background-color: var(--color-acento-suave);
+  color: var(--color-acento-texto);
+}
+
+.tarjeta-modelo h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.35rem;
+}
+
+.precio-modelo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--color-primario);
+  margin-bottom: 0.75rem;
+}
+
+.iva-incluido {
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+
+.descripcion-modelo {
+  font-size: 0.94rem;
+  color: var(--color-texto-suave);
+  margin-bottom: var(--espacio-sm);
+}
+
+.lista-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: var(--espacio-sm) 0;
+  margin-bottom: var(--espacio-md);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+  font-size: 0.9rem;
+  color: var(--color-secundario);
+}
+
+.lista-specs li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.lista-specs li::before {
+  content: "✓";
+  color: var(--color-acento-texto);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.tarjeta-modelo .boton {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   8. SECCIÓN TESTIMONIOS (CSS GRID + FLEXBOX)
+   -------------------------------------------------------------------------- */
+.seccion-testimonios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-md);
+  padding: var(--espacio-xl) var(--relleno-lateral);
+  background-color: var(--color-blanco);
+}
+
+.tarjeta-testimonio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--espacio-sm);
+  padding: var(--espacio-md);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+}
+
+.estrellas {
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--color-acento-texto);
+}
+
+.tarjeta-testimonio blockquote {
+  margin: 0;
+  color: var(--color-secundario);
+  font-size: 0.97rem;
+}
+
+.tarjeta-testimonio blockquote p {
+  margin-bottom: 0;
+}
+
+.autor-testimonio {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: var(--espacio-sm);
+  border-top: 1px solid var(--color-borde);
+}
+
+.iniciales-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+  color: var(--color-acento);
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.autor-testimonio p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.autor-testimonio strong {
+  font-size: 0.95rem;
+  color: var(--color-primario);
+}
+
+/* --------------------------------------------------------------------------
+   9. SECCIÓN FORMULARIO COMERCIAL DE PEDIDO (FORMSPREE)
+   -------------------------------------------------------------------------- */
+.seccion-pedido {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-lg);
+  align-items: start;
+  padding: var(--espacio-xl) var(--relleno-lateral);
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+.info-pedido .sobretitulo {
+  color: var(--color-acento);
+}
+
+.info-pedido h2 {
+  font-size: clamp(1.85rem, 5.5vw, 2.7rem);
+  margin-bottom: var(--espacio-sm);
+}
+
+.info-pedido > p {
+  color: var(--color-texto-claro);
+  margin-bottom: var(--espacio-md);
+}
+
+.beneficios-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.beneficios-pedido li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  color: var(--color-texto-claro);
+}
+
+.beneficios-pedido li::before {
+  content: "▸";
+  color: var(--color-acento);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.beneficios-pedido strong {
+  color: var(--color-blanco);
+}
+
+.formulario-pedido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-md);
+  padding: var(--espacio-md);
+  background-color: var(--color-blanco);
+  color: var(--color-primario);
+  border-radius: var(--radio-lg);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.55);
+}
+
+.grupo-campos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-sm);
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.grupo-campos legend {
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-superficie-alt);
+  width: 100%;
+}
+
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.campo-formulario label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-secundario);
+}
+
+.campo-formulario label span {
+  color: var(--color-acento-texto);
+}
+
+.campo-formulario input,
+.campo-formulario select {
+  width: 100%;
+  padding: 0.82rem 0.95rem;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.96rem;
+  color: var(--color-primario);
+  background-color: var(--color-superficie);
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  transition: border-color var(--transicion), background-color var(--transicion),
+    box-shadow var(--transicion);
+}
+
+.campo-formulario input:hover,
+.campo-formulario select:hover {
+  border-color: #94a3b8;
+  background-color: var(--color-blanco);
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  background-color: var(--color-blanco);
+  box-shadow: 0 0 0 4px rgba(255, 79, 0, 0.18);
+}
+
+.campo-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--color-texto-suave);
+}
+
+.campo-checkbox input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-acento);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.boton-enviar {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+}
+
+.nota-formulario {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   10. PIE DE PÁGINA (FOOTER — CSS GRID)
+   -------------------------------------------------------------------------- */
+.pie-sitio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-lg);
+  padding: var(--espacio-lg) var(--relleno-lateral) var(--espacio-md);
+  background-color: #060910;
+  color: var(--color-texto-claro);
+  border-top: 1px solid var(--color-borde-oscuro);
+}
+
+.pie-marca p {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  max-width: 24rem;
+}
+
+.pie-sitio h3 {
+  font-size: 1rem;
+  color: var(--color-blanco);
+  margin-bottom: 0.85rem;
+}
+
+.pie-enlaces ul,
+.enlaces-legales {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pie-sitio a {
+  transition: color var(--transicion);
+}
+
+.pie-sitio a:hover,
+.pie-sitio a:focus-visible {
+  color: var(--color-acento);
+}
+
+.pie-contacto address {
+  font-style: normal;
+  font-size: 0.9rem;
+  margin-bottom: var(--espacio-sm);
+  line-height: 1.7;
+}
+
+.pie-derechos {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: var(--espacio-md);
+  border-top: 1px solid var(--color-borde-oscuro);
+  font-size: 0.82rem;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* ==========================================================================
+   11. MEDIA QUERY TABLET — @media (min-width: 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root {
+    --relleno-lateral: max(var(--espacio-md), calc((100% - var(--ancho-maximo)) / 2));
+  }
+
+  /* Cabecera en una fila horizontal con Flexbox */
+  .cabecera-sitio {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .navegacion-principal {
+    width: auto;
+  }
+
+  .lista-navegacion {
+    justify-content: flex-end;
+    gap: 1.25rem;
+  }
+
+  /* Botones del hero en fila */
+  .hero-acciones {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  /* Cuadrículas de 2 columnas en tablet */
+  .seccion-ventajas,
+  .seccion-modelos,
+  .seccion-testimonios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Campos del formulario en 2 columnas */
+  .formulario-pedido {
+    padding: var(--espacio-lg);
+  }
+
+  .grupo-campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campo-ancho {
+    grid-column: 1 / -1;
+  }
+
+  /* Footer en 2 columnas */
+  .pie-sitio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   12. MEDIA QUERY ESCRITORIO — @media (min-width: 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  /* Hero en 2 columnas asimétricas (texto + visual destacado) */
+  .seccion-hero {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--espacio-xl);
+    padding-top: var(--espacio-xl);
+    padding-bottom: var(--espacio-2xl);
+  }
+
+  /* 4 columnas para las características del producto */
+  .seccion-ventajas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-top: var(--espacio-2xl);
+    padding-bottom: var(--espacio-2xl);
+  }
+
+  /* 3 columnas para el catálogo de modelos y testimonios */
+  .seccion-modelos,
+  .seccion-testimonios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: var(--espacio-2xl);
+    padding-bottom: var(--espacio-2xl);
+  }
+
+  /* Sección de pedido: información comercial + formulario en 2 columnas */
+  .seccion-pedido {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--espacio-xl);
+    padding-top: var(--espacio-2xl);
+    padding-bottom: var(--espacio-2xl);
+  }
+
+  /* Footer en 3 columnas */
+  .pie-sitio {
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+  }
+}
